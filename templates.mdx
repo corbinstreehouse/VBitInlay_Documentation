@@ -1,5 +1,5 @@
 ---
-title: "Toolpath - Templates"
+title: "Toolpath Templates"
 ---
 
 import Footer from "/shared/footer.mdx";
@@ -9,17 +9,32 @@ import Footer from "/shared/footer.mdx";
 <img
     src="images/templates.jpeg"
     alt=""
-      className="block mx-auto h-[300px] rounded-lg"
+      className="block mx-auto rounded-lg"
 />    
 </Frame>
 
 <Note>
-    I'm still working on this documentation.
+    I'm still working on this documentation, and currently the templates may accidentally duplicate toolpaths!
 </Note> 
 
-Right click on a group of toolpaths that work for you and save them as a template in "Cloud / VBit Inlay", optionally organizing them by 2D or 3D, and maybe even by Plug or Pocket.
+<Steps>
+    <Step title="Make a good set of toolpaths">
+        
+    </Step>
+</Steps>
 
-Once you do this, all the templates under "VBit Inlay" will show up in the plugin.
+
+To add operations or toolpaths to a CAM template in Autodesk Fusion, select the operations in the Manufacturing browser, right-click, and choose Store as Template.
+
+Saving Operations as a Template
+
+1. Open the Manufacture workspace and locate your setup in the browser.
+2. Select a single toolpath, multiple operations, or all operations in a setup.
+3. Right-click the selection and choose **Store as Template**.
+4. Enter a name and optional description.
+5. Pick a **special destination folder** in your template **Cloud** library: You will have to create this folder in the "Cloud" folder and it needs to have the name **"VBit Inlay"**. 
+
+Once you do this, all the templates under **"VBit Inlay"** will show up in the plugin.
 
 When you choose a template, all the toolpaths will be copied over to the Setup, and the appropriate Sketches will be set to constrain were they machine.
 

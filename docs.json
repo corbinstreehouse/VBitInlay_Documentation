@@ -42,7 +42,8 @@
                 "pages": [
                   "vbit_inlay_toolpaths_tab",
                   "adding_document_bits",
-                  "vbit_selection"
+                  "vbit_selection",
+                  "templates"
                 ]
               },
               {
