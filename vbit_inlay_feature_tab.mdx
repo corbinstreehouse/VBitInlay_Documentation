@@ -74,8 +74,31 @@ This will be the increased sides size the plug around the main plug part itself.
 ## Flip Plug
  The plug is created right above the female pocket. If Flip Plug is checked, the plugin will flip the plug “upright”. It will also do a “Capture Position” in the Timeline. If the plug is not flipped, the generated Setup for the plug will be upside down, and require some correction by the user to flip the z-axis orientation.
 
+
+## Organic Outline (Beta)
+
+Normally the plug design is a rectangular shape. However, it might be better to have a more organic shape around the plug, and checking this option will attempt to create a rubber-band like shape around the plug to make it easier to cutout. This feature is in beta, and may have issues.
+
+<Columns cols={2}>
+<Frame>
+  <img
+  src="/images/organic_plug_example.png"
+  alt="Feature tab"
+  className="block mx-auto  rounded-lg"
+/>  
+</Frame>
+<Frame>
+  <img
+  src="/images/organic_outline.png"
+  alt="Feature tab"
+  className="block mx-auto  rounded-lg"
+/>    
+</Frame>
+</Columns>
+
+
 ## Copy Profiles
- When checked, the plugin will do a copy of the selected profiles to the target sketches. Otherwise, it will “Project” the inlay component into the other components to limit machining areas, but this will frequently give degenerate segment errors. 
+ When checked, the plugin will do a copy of the selected profiles to the target sketches. Otherwise, it will “Project” the inlay component into the other components to limit machining areas, but this will sometimes give degenerate segment errors. However, copying the profiles may generate other errors in toolpaths. 
  
  <Tip>Prefer to use “Copy Profiles” for designs that you import into Fusion, but if you are drawing sketches inside of Fusion with bezier curves you may need to uncheck this feature.</Tip>
 

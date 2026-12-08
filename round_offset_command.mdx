@@ -1,6 +1,5 @@
 ---
 title: "Offset - Round Corners"
-tag: "New!"
 ---
 
 This only shows up in the Sketch environment. When you are actively editing a sketch, the Modify drop down will have two new commands:
@@ -28,9 +27,6 @@ Fusion already has a built-in Offset command, but it explictly creates sharp cor
 
 You can input a positive (outward) direction or negative (inward) direction and optionally delete the original curve. For multiple curves, each chained curve is operated on seperately. 
 
-<Note>
-    A "group offset" option may be added later.
-</Note>
  
  <Columns cols={2}>
 <Frame caption="Example input">
@@ -51,3 +47,5 @@ You can input a positive (outward) direction or negative (inward) direction and 
 
 </Columns>
 
+## Combined Offet
+If you check combined offset, a single offset will be made around the entire shape. Otherwise, individual offsets will be made around each closed profile.

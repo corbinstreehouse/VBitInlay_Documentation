@@ -8,6 +8,8 @@ import Footer from "/shared/footer.mdx";
 
 The latest Fusion update (Nov 30 2026) introduced this problem for all 2D toolpaths that use the Engrave/Chamfer tool for a 2D Offset Roughing. Autodesk is tracking the bug with [CAM-77701]. Please log the same issue on the [Fusion Support Forum](https://forums.autodesk.com/t5/fusion-support-forum/bd-p/fusion-support-forum-en) -  it will help increase the likelyhood of Autodesk fixing this bug!
 
+The only workaround I can think of is to duplicate your tool and change it to be a regular tapered mill instead of an "Engrave/Chamfer" mill -- but only do this for the "Clearance with VBit" operation, as the Engrave operation will fail with that tool. (These are just Fusion limitations.)
+
 ##  Fusion “Spins Forever” After Hitting OK
 
 Ensure your design isn’t too complex. Specifically, if the vector design has a lot short lines made up of a lot of vector points, it will be extremely slow to compute the extrusions. You can test your design by selecting the profiles and doing a normal Extrude. If the Extrude spins forever, then the plugin will hit this same limitation and spin forever.
