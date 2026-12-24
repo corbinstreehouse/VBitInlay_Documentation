@@ -110,4 +110,24 @@ Normally the plug design is a rectangular shape. However, it might be better to 
 
 
 
+## Checks and sizes
+
+The text at the bottom of the tab follows the values you type.
+
+If a value cannot work, the text starts with **Fix before OK** and says what to change. The OK button stays greyed out until you change it:
+
+- Inlay Depth must be greater than 0.
+- Inlay Fit Adjustment can't be larger than the Inlay Depth.
+- Inlay Surface Gap can't be negative, and Inlay Surface Gap plus Inlay Fit Adjustment must be greater than 0.
+- Plug Base Thickness must be greater than 0.
+- The Tool Angle on the Toolpaths tab must be between 0 and 180 degrees.
+
+Otherwise the text shows sizes worked out from your values:
+
+- **Plug stock is modeled ... thick**: the thickness of the Plug Stock body, which is Plug Base Thickness + Inlay Surface Gap + Inlay Depth. It is shown when **Inlay into** is set to Planar face (2D).
+- **Plug carve depth**: the `plug_depth` parameter, which is Inlay Surface Gap + Inlay Fit Adjustment.
+- **Design areas narrower than about ... won't reach full depth**: a V-bit only reaches the Inlay Depth where the design is wider than 2 x tan(bit angle / 2) x Inlay Depth.
+
+With the default values and a 15 degree bit, these are 0.400 in, 0.110 in and 0.026 in in a document set to inches, and 10.25 mm, 2.75 mm and 0.658 mm in a metric document.
+
 <Footer />
