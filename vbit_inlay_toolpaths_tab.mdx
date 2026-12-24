@@ -68,6 +68,8 @@ If checked, the toolpath generation will check the **Multiple Depths** option in
 ## Clearance Bits
  You can select as many clearance bits as you want, and they will be used from largest to smallest, and finally the VBit will be used to clear any area that the prior bits couldn’t get to. Some **Generic** bits will show up by default, and you can later choose the actual bits you want to use. The diameter is important for 2D toolpaths when using multiple clearance bits, which will be discussed later. For 3D, it is all done via “Rest Machining”, based on the prior operations.
 
+The generic bits follow the units of your document. In a document set to inches they are 1/8", 3/16" and 1/4". In a metric document they are 3 mm, 4 mm and 6 mm.
+
 <Frame caption="Clearance Bits">  
   <img
     src="/images/clearance_bits.png"
