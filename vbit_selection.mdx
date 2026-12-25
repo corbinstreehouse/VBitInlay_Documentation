@@ -6,7 +6,7 @@ import Footer from "/shared/footer.mdx";
 
 ### Acceptable Bit Types
 
-Bits that work with VCarving are **Engrave/Chamfer mills** and **Tapered Mills**. **Tapered Mills** (ie: a Tapered Ball Nose / TBN) will only work with the Pencil operation (3D Toolpaths) and will not work with the Engrave toolpath for 2D flat inlays. However, there is an easy work around to use a tapered ball nose (TBN) with Engrave, noted below.
+Bits that work with VCarving are **Engrave/Chamfer mills** and **Tapered Mills**. **Tapered Mills** (ie: a Tapered Ball Nose / TBN) will only work with the Pencil operation (3D Toolpaths) and will not work with the Engrave toolpath for 2D flat inlays. For a 2D flat inlay, VBit Inlay makes an Engrave/Chamfer mill copy of the bit for you, as described below.
 
 It is imperative that you setup your bit properly in Autodesk Fusion! The "Inlay Fit" will not work well if your bit is not set correctly, and your `inlay_fit_tolerance` will be very off.
 
@@ -52,6 +52,16 @@ Pure V-bits, like shown below, will not work with the Pencil or 2D Pocket Toolpa
 ### Tapered Ball Nose (TBN) for Engraving
 
 TBN bits work fine with 3D toolpaths, but Fusion will allow them for a 2D “Engrave” Toolpath for flat inlays. 
+
+When a tapered mill is selected as the **VBit** in the VBit Inlay dialog and the inlay is a 2D inlay (one with a **Target planar face (2D)**), VBit Inlay makes an Engrave/Chamfer mill copy of the bit and uses it for the 2D toolpaths:
+
+- The Toolpaths tab shows this line under the VBit: "2D inlays use an Engrave/Chamfer mill copy of this tapered mill. It is added to this document."
+- The copy is added to the document's tool library once. A later inlay in the same document uses it again.
+- The copy has the description of your bit followed by "(Engrave copy)". It keeps the taper angle, the flute length, the tool number and the feeds and speeds of your bit.
+- The tip diameter of the copy is the **Diameter** of the tapered mill in Fusion, which is where the taper meets the tip. For a tapered ball nose that is a little smaller than the ball diameter: 0.0569 in (1.445 mm) for a bit with a 1/32 in (0.794 mm) ball radius and a 5.38° taper angle.
+- The Engrave toolpaths and the Clearance Rest with VBit toolpath use the copy. Your tapered mill stays in the document unchanged, and 3D inlays use it as it is.
+
+You only need to make the copy by hand when the bit is not picked in the dialog: when a template is used, or when you put the tool into a toolpath yourself.
 
 **Workaround:** You can copy your TBN tool and set the type to be an **Engrave/Chamfer mill** and set the tip diameter to be the ball diameter. Then it will work as for Engrave / 2D Toolpaths, but note that it will act like it has a flat bottom instead of a ball. For a steep TBN, this won’t cause much discrepancy with what it cuts: 5.26 tapered ball nose bits will have about a 0.001" cut difference.
 
